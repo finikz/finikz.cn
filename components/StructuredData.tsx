@@ -13,6 +13,7 @@ function JsonLdScript({ data }: { data: Record<string, unknown> }) {
 }
 
 const sameAsProfiles = [
+  "https://finikz.com/",
   "https://www.linkedin.com/in/finikz",
   "https://twitter.com/finikz",
   "https://instagram.com/finikz",
@@ -86,7 +87,12 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
       jobTitle: copy.jobTitle,
       description: copy.description,
       alumniOf: { "@type": "CollegeOrUniversity", name: copy.alumniOf },
-      worksFor: { "@type": "Organization", name: copy.orgName, url: copy.orgUrl },
+      worksFor: {
+        "@type": "Organization",
+        name: copy.orgName,
+        url: copy.orgUrl,
+        sameAs: ["https://finikz.com/"],
+      },
       knowsLanguage: ["zh-CN", "en", "fr"],
       sameAs: sameAsProfiles,
     },

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { languageAlternates, localeFromPath, localeTags, localizedPath, type Locale } from "@/lib/i18n";
+import { localeFromPath, locales, localeTags, localizedPath, type Locale } from "@/lib/i18n";
 
 const storageKey = "finikz-language";
 const localeLabels: Record<Locale, string> = { zh: "中文", en: "EN", fr: "FR" };
@@ -18,11 +18,11 @@ export function LanguagePreference() {
   return null;
 }
 
-export function LanguageSwitch({ path, locale }: { path: string; locale: Locale }) {
+export function LanguageSwitch({ path, locale, availableLocales = locales }: { path: string; locale: Locale; availableLocales?: readonly Locale[] }) {
+  if (availableLocales.length < 2) return null;
   return (
     <div className="language-switcher" role="group" aria-label={locale === "zh" ? "选择语言" : locale === "fr" ? "Choisir la langue" : "Choose a language"}>
-      {Object.keys(languageAlternates(path)).map((targetLocale) => {
-        const target = targetLocale === "zh-CN" ? "zh" : targetLocale as Locale;
+      {availableLocales.map((target) => {
         return (
           <Link
             aria-current={target === locale ? "page" : undefined}

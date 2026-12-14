@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
 import type { Article } from "@/lib/articles";
+import { articleLocales } from "@/lib/localized-articles";
 import { localizedPath, type Locale } from "@/lib/i18n";
 
 const copy = {
@@ -30,7 +31,7 @@ export default function LocalizedArticlePage({ article, articles, locale }: { ar
   return (
     <main className={`article-page ${locale}-page`} lang={locale}>
       <ArticleJsonLd article={article} locale={locale} />
-      <SiteNav active="notes" locale={locale} path={articlePath} />
+      <SiteNav active="notes" locale={locale} path={articlePath} availableLocales={articleLocales(article.slug)} />
       <article className="article-shell">
         <header className="article-header"><p className="eyebrow">{article.collection.toLocaleUpperCase(locale)}</p><h1>{article.title}</h1>{article.date && <time dateTime={article.date}>{article.date}</time>}{article.sourceUrl && <a className="source-link" href={article.sourceUrl} target="_blank" rel="noreferrer">{language.source}</a>}</header>
         <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{normalizeHeadings(article.body)}</ReactMarkdown></div>

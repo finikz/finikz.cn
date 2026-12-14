@@ -202,6 +202,14 @@ test("exports topic filters, cleaned titles, and zero WeChat hotlinks", async ()
   }
 });
 
+test("omits language switches and alternates for unpublished article translations", async () => {
+  const html = await page("articles/1f0d2afd94ca/index.html");
+  assert.doesNotMatch(html, /href="(?:https:\/\/finikz\.cn)?\/(?:en|fr)\/articles\/1f0d2afd94ca\//i);
+  const archive = await page("articles/index.html");
+  assert.match(archive, /href="\/en\/articles\/"/);
+  assert.match(archive, /href="\/fr\/articles\/"/);
+});
+
 test("does not export broken internal links or resources", async () => {
   const files = await htmlFiles(outputPath);
   const checked = new Set();

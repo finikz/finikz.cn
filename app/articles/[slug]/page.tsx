@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const nextArticle = chronologicalArticles[articleIndex + 1];
   return <main className="article-page" lang="zh-CN">
     <ArticleJsonLd article={article} locale="zh" />
-    <SiteNav active="notes" path={`/articles/${article.slug}/`} />
+    <SiteNav active="notes" path={`/articles/${article.slug}/`} availableLocales={articleLocales(article.slug)} />
     <article className="article-shell">
       <header className="article-header"><p className="eyebrow"><span /> {article.collection.toUpperCase()}</p><h1>{article.title}</h1>{article.date && <time dateTime={article.date}>{article.date}</time>}{article.sourceUrl && <a className="source-link" href={article.sourceUrl} target="_blank" rel="noreferrer">查看原始发布 ↗</a>}</header>
       <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{normalizeCjkBold(article.body)}</ReactMarkdown></div>

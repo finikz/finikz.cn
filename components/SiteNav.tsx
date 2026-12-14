@@ -7,6 +7,7 @@ type SiteNavProps = {
   home?: boolean;
   locale?: Locale;
   path?: string;
+  availableLocales?: readonly Locale[];
 };
 
 const navigationLabels: Record<Locale, { aria: string; works: string; articles: string }> = {
@@ -15,7 +16,7 @@ const navigationLabels: Record<Locale, { aria: string; works: string; articles: 
   fr: { aria: "Navigation principale", works: "Œuvres", articles: "Articles" },
 };
 
-export default function SiteNav({ active, home = false, locale = "zh", path }: SiteNavProps) {
+export default function SiteNav({ active, home = false, locale = "zh", path, availableLocales }: SiteNavProps) {
   const basePath = locale === "zh" ? "" : `/${locale}`;
   const languagePath = path ?? (active === "works" ? "/works/" : active === "notes" ? "/articles/" : "/about/");
   const labels = navigationLabels[locale];
@@ -29,7 +30,7 @@ export default function SiteNav({ active, home = false, locale = "zh", path }: S
       <div className="nav-links">
         <Link className={active === "works" ? "active" : undefined} href={`${basePath}/works/`}>{labels.works}</Link>
         <Link className={active === "notes" ? "active" : undefined} href={localizedPath(locale, "/articles/")}>{labels.articles}</Link>
-        <LanguageSwitch locale={locale} path={languagePath} />
+        <LanguageSwitch locale={locale} path={languagePath} availableLocales={availableLocales} />
       </div>
     </nav>
   );

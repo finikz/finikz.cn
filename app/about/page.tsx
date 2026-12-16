@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   locale: "zh",
   path: "/",
   title: "关于张凤鸣｜AI Native 与营销战略顾问",
-  description: "张凤鸣 Finikz：帮企业建立 AI Native 的战略顾问、跨文化内容创作者。",
+  description: "智神 AI 合伙人、Superprof 中国区负责人、上海西岸美术馆翻译顾问。了解我的企业 AI 项目、品牌出海经验与中英法译作。",
 });
 
 
@@ -29,10 +29,17 @@ export function AboutPageContent({ path = "/about/" }: AboutPageContentProps) {
 
       <header className="page-hero about-hero">
         <div className="about-hero-copy">
-          <h1><em>Finikz</em></h1>
-          <p><strong>AI Native 与营销战略顾问 ｜ 跨文化内容创作者</strong><br />张凤鸣，中山大学法语系毕业，以中英法三种语言工作，擅长用 AI 把文化洞察、商业策略与内容表达，整合成一套长期复利的系统。</p>
+          <h1 className="profile-name">张凤鸣 <em>Finikz</em></h1>
+          <p><strong>AI Native 与品牌出海</strong><br />用中、英、法三种语言做品牌，也写文章、译书、玩精酿。</p>
+          <div className="profile-links"><Link href="/works/">看译作 ↗</Link><a href="#contact">聊合作 ↓</a></div>
         </div>
-        <aside className="hero-meta">AI Native 与 GEO<br />品牌与跨文化营销<br />文化艺术与组织社群<br />中山大学广州校友会常务副秘书长<br />九维精酿-九维艺术联盟联合创办人</aside>
+        <aside className="hero-meta profile-roles">
+          <span>中山大学广州校友会<b>常务副秘书长</b></span>
+          <a href="https://pallas1.com/">智神 AI <b>合伙人 ↗</b></a>
+          <span>法国教育平台 Superprof<b>中国区负责人</b></span>
+          <span>上海西岸美术馆<b>翻译顾问</b></span>
+          <span>九维精酿<b>联合创办人</b></span>
+        </aside>
       </header>
 
       <Workstreams locale="zh" />
@@ -56,11 +63,15 @@ export function AboutPageContent({ path = "/about/" }: AboutPageContentProps) {
         <div className="about-section-label"><p className="eyebrow">MY WRITING</p><h2 id="writing-title">我的写作</h2></div>
         <div className="about-showcase-content">
           <div className="about-writing-list">
-            {articles.slice(0, 3).map((article) => <Link className="about-writing-item" href={`/articles/${article.slug}`} key={article.slug}>
+            {articles.slice(0, 3).map((article) => {
+              const cover = article.body.match(/!\[[^\]]*\]\((\/articles\/[^)]+)\)/)?.[1];
+              return <Link className="about-writing-item" href={`/articles/${article.slug}`} key={article.slug}>
+              <i className="story-art" aria-hidden="true">{cover ? <Image src={cover} width={72} height={54} alt="" /> : "✦"}</i>
               <time dateTime={article.date}>{article.date.replaceAll("-", ".")}</time>
               <h3>{article.title}</h3>
               <span aria-hidden="true">↗</span>
-            </Link>)}
+            </Link>;
+            })}
           </div>
           <Link className="about-more-link" href="/articles">查看更多 ↗</Link>
         </div>
@@ -70,7 +81,7 @@ export function AboutPageContent({ path = "/about/" }: AboutPageContentProps) {
         <div className="about-contact">
           <p className="eyebrow">WORK WITH ME</p>
           <h2>欢迎合作</h2>
-          <p className="placeholder-copy">AI Native 与 GEO ／ 品牌与跨文化营销 ／ 文化艺术与组织社群 ／ 有意思的跨界项目</p>
+          <p className="placeholder-copy">有品牌出海、AI 应用或文化项目想聊？</p>
           <a href="mailto:mail@finikz.com">邮箱　mail@finikz.com</a>
           <a href="https://finikz.com/" target="_blank" rel="noreferrer">公司网站 ↗</a>
           <div className="social-links">

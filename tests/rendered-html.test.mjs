@@ -26,11 +26,12 @@ async function htmlFiles(directory) {
 
 test("exports the deployed homepage metadata and content", async () => {
   const html = await page("index.html");
-  assert.match(html, /<title>Finikz｜AI Native 与营销战略<\/title>/i);
+  assert.match(html, /<title>张凤鸣 Finikz｜AI Native 与品牌出海<\/title>/i);
   assert.match(html, /AI, CULTURE &amp; STRATEGY/);
   assert.doesNotMatch(html, /AI, STRATEGY &amp; CULTURE/);
   assert.match(html, /WORKSTREAMS/);
-  assert.match(html, /智神AI/);
+  assert.match(html, /智神 AI <b>合伙人/);
+  assert.equal(html.match(/<details>/g)?.length, 3);
   assert.match(html, /中山大学首届英文歌大赛冠军/);
   assert.ok(html.includes("我的译作"));
   assert.ok(html.includes("我的写作"));

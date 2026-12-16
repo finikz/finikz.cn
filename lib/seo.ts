@@ -23,15 +23,16 @@ export function pageMetadata({ locale, path, title, description, locales = allLo
   for (const version of locales) languages[localeTags[version]] = localizedPath(version, path);
   if (locales.includes("zh")) languages["x-default"] = localizedPath("zh", path);
   const url = localizedPath(locale, path);
+  const image = locale === "zh" && path === "/" ? { ...ogImage, url: "/profile.jpg", alt: title } : ogImage;
 
   return {
     title,
     description,
     alternates: { canonical: url, languages, types: { "application/rss+xml": locale === "zh" ? "/rss.xml" : `/${locale}/rss.xml` } },
     openGraph: type === "article"
-      ? { type, publishedTime, siteName: "Finikz 张凤鸣", locale: ogLocales[locale], url, title, description, images: [ogImage] }
-      : { type, siteName: "Finikz 张凤鸣", locale: ogLocales[locale], url, title, description, images: [ogImage] },
-    twitter: { card: "summary_large_image", title, description, images: [ogImage] },
+      ? { type, publishedTime, siteName: "Finikz 张凤鸣", locale: ogLocales[locale], url, title, description, images: [image] }
+      : { type, siteName: "Finikz 张凤鸣", locale: ogLocales[locale], url, title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

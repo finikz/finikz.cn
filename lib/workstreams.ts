@@ -22,16 +22,16 @@ export const workstreams: Record<Locale, WorkstreamsCopy> = {
     pillars: [
       {
         title: "AI Native 与 GEO",
-        services: "AI 原生企业构建 · AI 搜索可见度（GEO）",
+        services: "改造工作流程，让 AI 更准确地介绍品牌。",
         points: [
-          "「智神AI」（Pallas AI）联合创办人，帮企业建立 AI Native：不是给旧流程加 AI，而是按 AI 的方式重建工作。",
+          "智神 AI（Pallas AI）合伙人，帮企业建立 AI Native：不是给旧流程加 AI，而是按 AI 的方式重建工作。",
           "从蓝图规划、经验沉淀，到工作流与智能体搭建、组织与激励设计，把团队经验变成 AI 能用的系统。",
           "通过非你可思提供 AI 搜索可见度（GEO）服务，让品牌在 ChatGPT、豆包、DeepSeek 等 AI 的回答里被找到、被准确引用。",
         ],
       },
       {
         title: "品牌与跨文化营销",
-        services: "品牌策略 · 内容运营 · 品牌出海与跨文化市场营销",
+        services: "从市场策略到本地化内容，帮品牌走进海外市场。",
         points: [
           "联合创办的内容营销公司服务过腾讯集团公关、中国国际投洽会等客户。",
           "跨境电商操盘出过亚马逊品类前 10 爆品。",
@@ -42,7 +42,7 @@ export const workstreams: Record<Locale, WorkstreamsCopy> = {
       },
       {
         title: "文化艺术与组织社群",
-        services: "中英法翻译项目 · 商业空间运营",
+        services: "译展览和书，也办演出、做精酿。",
         points: [
           "上海西岸美术馆 × 法国蓬皮杜中心合作项目翻译，经手《康定斯基》《万物的声音》《巴黎建筑》等大展及画册。",
           "翻译过十几本书，包括《风土之诗》《麦芽之歌》《自由之水》酒神三部曲。",
@@ -64,7 +64,7 @@ export const workstreams: Record<Locale, WorkstreamsCopy> = {
         title: "AI-Native & GEO",
         services: "Building AI-native companies · AI search visibility (GEO)",
         points: [
-          "Co-founded Pallas AI, helping companies become AI-native: not bolting AI onto old processes, but rebuilding work around it.",
+          "Partner at Pallas AI, helping companies become AI-native: not bolting AI onto old processes, but rebuilding work around it.",
           "From blueprint and captured expertise to workflows, agents, roles and incentives, turning a team’s know-how into systems AI can use.",
           "Through Finikz Culture & Technology, helps brands get found and cited accurately in answers from ChatGPT, Perplexity, DeepSeek and other AI assistants.",
         ],
@@ -104,7 +104,7 @@ export const workstreams: Record<Locale, WorkstreamsCopy> = {
         title: "AI-native et GEO",
         services: "Bâtir l’entreprise AI-native · Visibilité dans la recherche IA (GEO)",
         points: [
-          "Cofondateur de Pallas AI ; j’aide les entreprises à devenir AI-native : non pas greffer l’IA sur d’anciens processus, mais reconstruire le travail autour d’elle.",
+          "Associé chez Pallas AI ; j’aide les entreprises à devenir AI-native : non pas greffer l’IA sur d’anciens processus, mais reconstruire le travail autour d’elle.",
           "De la feuille de route au savoir-faire capitalisé, des workflows et agents aux rôles et incitations : transformer l’expérience d’une équipe en systèmes exploitables par l’IA.",
           "Avec Finikz Culture & Technology, faire en sorte que les marques soient trouvées et citées avec justesse dans les réponses de ChatGPT, Perplexity, DeepSeek et d’autres assistants IA.",
         ],

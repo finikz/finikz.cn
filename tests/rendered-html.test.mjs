@@ -232,3 +232,30 @@ test("does not export broken internal links or resources", async () => {
     }
   }
 });
+
+test("boots the production GA4 tag only on the canonical host", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const component = await readFile(new URL("../components/GoogleAnalytics.tsx", import.meta.url), "utf8");
+  const script = component.match(/const setup = `([\s\S]*?)`;/)?.[1];
+  assert.ok(script);
+  function boot(hostname) {
+    const loads = [];
+    const window = { location: { hostname } };
+    const document = {
+      createElement: () => ({}),
+      head: { appendChild: (node) => loads.push(node.src) },
+    };
+    runInNewContext(script, { window, document });
+    return { loads, window };
+  }
+  const production = boot("finikz.cn");
+  assert.deepEqual(production.loads, ["https://www.googletagmanager.com/gtag/js?id=G-WWPWFYB8TE"]);
+  assert.equal(production.window.dataLayer[1][0], "config");
+  assert.equal(production.window.dataLayer[1][1], "G-WWPWFYB8TE");
+  for (const host of ["127.0.0.1", "localhost", "finikz-cn.pages.dev", "abcdef.finikz-cn.pages.dev", "finikz.cn.example.com"]) {
+    const sandbox = boot(host);
+    assert.deepEqual(sandbox.loads, []);
+    assert.equal(sandbox.window.dataLayer, undefined);
+  }
+  assert.doesNotMatch(await page("index.html"), /<(?:link|script)\b[^>]*\b(?:src|href)="https:\/\/www\.googletagmanager\.com\/gtag/);
+});

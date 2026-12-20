@@ -24,5 +24,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="zh-CN"><head><link rel="ai-catalog" href="/.well-known/ai-catalog.json" /><link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index" /><script dangerouslySetInnerHTML={{ __html: languageRedirectScript }} /></head><body>{children}<LanguagePreference /><GoogleAnalytics /></body></html>;
+  return <html lang="zh-CN"><head><meta name="msvalidate.01" content="F2C3EDFF20825B09575A38BC980EDD24" /><meta name="baidu-site-verification" content="codeva-Wkb2lrkP41" /><link rel="ai-catalog" href="/.well-known/ai-catalog.json" /><link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index" /><script dangerouslySetInnerHTML={{ __html: languageRedirectScript }} /></head><body>{children}<LanguagePreference /><GoogleAnalytics /></body></html>;
 }

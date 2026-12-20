@@ -2,6 +2,7 @@ import type { Article } from "@/lib/articles";
 import { localeTags, localizedPath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { englishWorks, frenchWorks, works } from "@/lib/works";
+import { workstreams } from "@/lib/workstreams";
 
 function JsonLdScript({ data }: { data: Record<string, unknown> }) {
   return (
@@ -70,9 +71,10 @@ export function personEntity(locale: Locale) {
   };
 }
 
-export function PersonJsonLd({ locale }: { locale: Locale }) {
+export function PersonJsonLd({ locale, path = "/" }: { locale: Locale; path?: string }) {
   const copy = personCopy[locale];
-  const url = `${siteUrl}${localizedPath(locale, "/")}`;
+  const personUrl = `${siteUrl}${localizedPath(locale, "/")}`;
+  const url = `${siteUrl}${localizedPath(locale, path)}`;
   const data = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -82,7 +84,7 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
       "@type": "Person",
       name: copy.name,
       alternateName: "Finikz",
-      url,
+      url: personUrl,
       image: `${siteUrl}/og.jpg`,
       jobTitle: copy.jobTitle,
       description: copy.description,
@@ -169,6 +171,35 @@ export function WorksJsonLd({ locale, trilogyOnly = false }: { locale: Locale; t
         "@type": "ListItem",
         position: index + 1,
         item,
+      })),
+    },
+  };
+  return <JsonLdScript data={data} />;
+}
+
+export function ProjectsCollectionJsonLd({ locale }: { locale: Locale }) {
+  const url = `${siteUrl}${localizedPath(locale, "/projects/")}`;
+  const titles: Record<Locale, string> = {
+    zh: "工作主线｜Finikz 张凤鸣",
+    en: "Workstreams | Finikz",
+    fr: "Activités | Finikz",
+  };
+  const copy = workstreams[locale];
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: titles[locale],
+    url,
+    inLanguage: localeTags[locale],
+    author: personEntity(locale),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: copy.pillars.length,
+      itemListElement: copy.pillars.map((pillar, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: pillar.title,
+        description: `${pillar.services}${locale === "zh" ? "。" : ". "}${pillar.points.join(" ")}`,
       })),
     },
   };

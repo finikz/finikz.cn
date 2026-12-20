@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
+import { PersonJsonLd } from "@/components/StructuredData";
 import Workstreams from "@/components/Workstreams";
 import { articles } from "@/lib/articles";
 import { works } from "@/lib/works";
@@ -101,5 +102,10 @@ export function AboutPageContent({ path = "/about/" }: AboutPageContentProps) {
 }
 
 export default function AboutPage() {
-  return <AboutPageContent />;
+  return (
+    <>
+      <PersonJsonLd locale="zh" path="/about/" />
+      <AboutPageContent />
+    </>
+  );
 }

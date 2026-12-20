@@ -24,5 +24,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="zh-CN"><head><script dangerouslySetInnerHTML={{ __html: languageRedirectScript }} /></head><body>{children}<LanguagePreference /><GoogleAnalytics /></body></html>;
+  return <html lang="zh-CN"><head><link rel="ai-catalog" href="/.well-known/ai-catalog.json" /><link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Index" /><script dangerouslySetInnerHTML={{ __html: languageRedirectScript }} /></head><body>{children}<LanguagePreference /><GoogleAnalytics /></body></html>;
 }

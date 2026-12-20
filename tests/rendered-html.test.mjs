@@ -31,7 +31,7 @@ test("exports the deployed homepage metadata and content", async () => {
   assert.doesNotMatch(html, /AI, STRATEGY &amp; CULTURE/);
   assert.match(html, /WORKSTREAMS/);
   assert.match(html, /智神 AI <b>合伙人/);
-  assert.equal(html.match(/<details>/g)?.length, 3);
+  assert.equal(html.match(/<details\b[^>]*\bopen(?:=""|(?=\s|>))/g)?.length, 3);
   assert.match(html, /中山大学首届英文歌大赛冠军/);
   assert.ok(html.includes("我的译作"));
   assert.ok(html.includes("我的写作"));
@@ -139,6 +139,12 @@ test("exports localized JSON-LD across core pages and articles", async () => {
     "index.html",
     "en/index.html",
     "fr/index.html",
+    "about/index.html",
+    "en/about/index.html",
+    "fr/about/index.html",
+    "projects/index.html",
+    "en/projects/index.html",
+    "fr/projects/index.html",
     "works/index.html",
     "en/works/index.html",
     "fr/works/index.html",
@@ -258,4 +264,31 @@ test("boots the production GA4 tag only on the canonical host", async () => {
     assert.equal(sandbox.window.dataLayer, undefined);
   }
   assert.doesNotMatch(await page("index.html"), /<(?:link|script)\b[^>]*\b(?:src|href)="https:\/\/www\.googletagmanager\.com\/gtag/);
+});
+
+test("exports AgentReady ai-catalog, clean output hygiene, discovery links, and tagged code blocks", async () => {
+  const catalogRaw = await page(".well-known/ai-catalog.json");
+  const catalog = JSON.parse(catalogRaw);
+  assert.ok(Array.isArray(catalog.resources) && catalog.resources.length >= 2);
+  assert.ok(catalog.resources.some((r) => r.url === "https://finikz.cn/llms.txt"));
+
+  await assert.rejects(access(new URL("llms 2.txt", outputRoot)));
+
+  const home = await page("index.html");
+  assert.match(home, /rel="ai-catalog"/);
+  assert.match(home, /href="\/llms\.txt"/);
+
+  const files = await htmlFiles(outputPath);
+  for (const file of files) {
+    const rel = path.relative(outputPath, file);
+    assert.doesNotMatch(rel, / [23](\.|$)/, `Stray conflict file exported: ${rel}`);
+    const html = await readFile(file, "utf8");
+    for (const match of html.matchAll(/<pre\b[^>]*>\s*<code\b([^>]*)>/gi)) {
+      assert.match(
+        match[1],
+        /(?:language-|lang-|hljs)/,
+        `Untagged <pre><code> found in ${rel}`
+      );
+    }
+  }
 });

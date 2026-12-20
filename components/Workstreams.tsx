@@ -16,7 +16,7 @@ export default function Workstreams({ locale = "zh" }: { locale?: Locale }) {
         {locale === "zh" ? (
           <div className="experience-list">
             {copy.pillars.map((pillar, index) => (
-              <details key={pillar.title}>
+              <details key={pillar.title} open>
                 <summary>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[index]} /></svg>
                   <span><strong>{pillar.title}</strong>{pillar.services}</span>

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://agentready.org/schemas/ai-catalog.v1.json",
+  "version": "1.0",
+  "site": {
+    "name": "Finikz (Zhang Fengming / 张凤鸣)",
+    "url": "https://finikz.cn/",
+    "description": "Serial entrepreneur, AI strategy advisor, and Chinese-English-French translator based in Guangzhou, China. Co-founder of Pallas AI (智神AI) and founder of Finikz Culture & Technology (非你可思)."
+  },
+  "resources": [
+    {
+      "rel": "llms-txt",
+      "url": "https://finikz.cn/llms.txt",
+      "type": "text/plain; charset=utf-8",
+      "title": "Curated LLM index of key pages"
+    },
+    {
+      "rel": "sitemap",
+      "url": "https://finikz.cn/sitemap.xml",
+      "type": "application/xml",
+      "title": "Canonical XML Sitemap"
+    },
+    {
+      "rel": "documentation",
+      "url": "https://finikz.cn/articles/",
+      "type": "text/html; charset=utf-8",
+      "title": "Articles Archive — Essays on AI-native organizations, GEO, marketing, and culture"
+    },
+    {
+      "rel": "collection",
+      "url": "https://finikz.cn/works/",
+      "type": "text/html; charset=utf-8",
+      "title": "Translated Works — Bibliography of published book and museum catalogue translations"
+    },
+    {
+      "rel": "alternate",
+      "url": "https://finikz.cn/rss.xml",
+      "type": "application/rss+xml",
+      "title": "RSS Feed (中文)"
+    },
+    {
+      "rel": "alternate",
+      "url": "https://finikz.cn/en/rss.xml",
+      "type": "application/rss+xml",
+      "title": "RSS Feed (English)"
+    },
+    {
+      "rel": "alternate",
+      "url": "https://finikz.cn/fr/rss.xml",
+      "type": "application/rss+xml",
+      "title": "RSS Feed (Français)"
+    }
+  ]
+}

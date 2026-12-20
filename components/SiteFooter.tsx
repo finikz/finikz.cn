@@ -21,6 +21,7 @@ export default function SiteFooter({ locale = "zh" }: SiteFooterProps) {
         <Link href={localizedPath(locale, "/about/")}>{labels.about}</Link>
         <a href="mailto:mail@finikz.com">{labels.contact}</a>
         <a href={locale === "zh" ? "/rss.xml" : `/${locale}/rss.xml`}>{labels.rss}</a>
+        <a href="/llms.txt">LLMs.txt</a>
       </nav>
     </footer>
   );

@@ -1,4 +1,5 @@
 import ArticleJsonLd from "@/components/ArticleJsonLd";
+import { markdownComponents } from "@/components/markdown-components";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -34,7 +35,7 @@ export default function LocalizedArticlePage({ article, articles, locale }: { ar
       <SiteNav active="notes" locale={locale} path={articlePath} availableLocales={articleLocales(article.slug)} />
       <article className="article-shell">
         <header className="article-header"><p className="eyebrow">{article.collection.toLocaleUpperCase(locale)}</p><h1>{article.title}</h1>{article.date && <time dateTime={article.date}>{article.date}</time>}{article.sourceUrl && <a className="source-link" href={article.sourceUrl} target="_blank" rel="noreferrer">{language.source}</a>}</header>
-        <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{normalizeHeadings(article.body)}</ReactMarkdown></div>
+        <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{normalizeHeadings(article.body)}</ReactMarkdown></div>
         <nav className="article-navigation" aria-label={language.nav}>
           {previousArticle ? <Link href={localizedPath(locale, `/articles/${previousArticle.slug}/`)}><span>{language.previous}</span><strong>{previousArticle.title}</strong></Link> : <span />}
           {nextArticle ? <Link href={localizedPath(locale, `/articles/${nextArticle.slug}/`)}><span>{language.next}</span><strong>{nextArticle.title}</strong></Link> : <span />}

@@ -1,10 +1,10 @@
-import { cloneElement, isValidElement, type ComponentPropsWithoutRef, type ReactElement } from "react";
+import { cloneElement, isValidElement, type ReactElement } from "react";
 import type { Components } from "react-markdown";
 
 const LANGUAGE_CLASS_RE = /(?:^|\s)(?:language-|lang-|hljs)/;
 
 export const markdownComponents: Components = {
-  pre({ children, ...props }: ComponentPropsWithoutRef<"pre">) {
+  pre({ node: _node, children, ...props }) {
     if (isValidElement<{ className?: string }>(children)) {
       const existing = children.props.className || "";
       if (!LANGUAGE_CLASS_RE.test(existing)) {
@@ -17,12 +17,5 @@ export const markdownComponents: Components = {
       }
     }
     return <pre {...props}>{children}</pre>;
-  },
-  code({ className, children, ...props }: ComponentPropsWithoutRef<"code">) {
-    return (
-      <code className={className} {...props}>
-        {children}
-      </code>
-    );
   },
 };

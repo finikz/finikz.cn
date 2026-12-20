@@ -283,6 +283,7 @@ test("exports AgentReady ai-catalog, clean output hygiene, discovery links, and 
     const rel = path.relative(outputPath, file);
     assert.doesNotMatch(rel, / [23](\.|$)/, `Stray conflict file exported: ${rel}`);
     const html = await readFile(file, "utf8");
+    assert.doesNotMatch(html, /node="\[object Object\]"/, `Leaked react-markdown AST node prop in ${rel}`);
     for (const match of html.matchAll(/<pre\b[^>]*>\s*<code\b([^>]*)>/gi)) {
       assert.match(
         match[1],
